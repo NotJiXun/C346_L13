@@ -12,7 +12,7 @@ const Edit = ({navigation, route}) => {
             <View style={{flexDirection: "row"}}>
                 <View style={{margin: 10, flex: 1}}>
                     <Button title='Save'
-                            onPress={() => {
+                            onPress={async() => {
                                 let indexnum = 1
                                 if (route.params.type == "Vowels") {
                                     indexnum = 0;
@@ -26,16 +26,15 @@ const Edit = ({navigation, route}) => {
                 </View>
                 <View style={{margin: 10, flex: 1}}>
                     <Button title='Delete'
-                            onPress={() => {
+                            onPress={async () => {
                                 let indexnum = 1
                                 if (route.params.type == "Vowels") {
                                     indexnum = 0;
                                 }
                                 Alert.alert("Are you sure?", '',
                                     [{
-                                        text: 'Yes', onPress: () => {
+                                        text: 'Yes', onPress: async () => {
                                             datasource[indexnum].data.splice(route.params.index, 1);
-                                            // convert datasource into string, save string to persistent storage (alphadata)
                                             await AsyncStorage.setItem("alphadata", JSON.stringify(datasource));
                                             navigation.navigate("Home")
                                         }
